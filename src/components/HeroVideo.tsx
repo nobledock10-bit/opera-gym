@@ -14,27 +14,32 @@ export function HeroVideo() {
       if (mq.matches) {
         video.pause();
       } else {
+        video.playbackRate = 1.3;
         video.play().catch(() => {});
       }
     };
 
     handleMotion();
+    video.addEventListener("loadedmetadata", handleMotion);
     mq.addEventListener("change", handleMotion);
-    return () => mq.removeEventListener("change", handleMotion);
+    return () => {
+      video.removeEventListener("loadedmetadata", handleMotion);
+      mq.removeEventListener("change", handleMotion);
+    };
   }, []);
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#0d0d0d]">
       <video
         ref={videoRef}
-        className="h-full w-full object-cover opacity-85"
+        className="h-full w-full object-cover object-[72%_center] opacity-90 sm:object-center"
         autoPlay
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="auto"
         poster="/images/hero-poster.jpg"
-        aria-label="Opera Gym athletic conditioning training footage"
+        aria-label="Fast-paced battle ropes conditioning footage inside Opera Gym"
       >
         <source src="/videos/hero-gym.mp4" type="video/mp4" />
       </video>
@@ -42,7 +47,7 @@ export function HeroVideo() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(13,13,13,0.40) 0%, rgba(13,13,13,0.35) 40%, rgba(13,13,13,0.82) 100%)",
+            "linear-gradient(180deg, rgba(13,13,13,0.34) 0%, rgba(13,13,13,0.28) 45%, rgba(13,13,13,0.82) 100%)",
         }}
         aria-hidden="true"
       />
