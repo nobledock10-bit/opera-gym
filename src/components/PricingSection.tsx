@@ -16,7 +16,7 @@ export function PricingSection() {
 
         {/* Stone pill switch */}
         <div
-          className="inline-flex items-center rounded-full border p-1"
+          className="grid w-full grid-cols-2 items-center rounded-full border p-1 sm:inline-flex sm:w-auto"
           style={{ backgroundColor: "var(--surface-muted)", borderColor: "var(--border-subtle)" }}
           role="group"
           aria-label="Billing frequency"
@@ -28,13 +28,13 @@ export function PricingSection() {
                 key={cycle}
                 type="button"
                 onClick={() => setBilling(cycle)}
-                className="min-h-[40px] rounded-full px-5 py-2 text-[14px] font-semibold transition-all duration-150 active:scale-[0.97]"
+                className="min-h-[42px] rounded-full px-3 py-2 text-[13px] font-semibold whitespace-nowrap transition-all duration-150 active:scale-[0.97] sm:min-h-[40px] sm:px-5 sm:text-[14px]"
                 style={{
                   backgroundColor: active ? "var(--brand-primary)" : "transparent",
                   color: active ? "var(--brand-on-primary)" : "var(--text-secondary)",
                 }}
               >
-                {cycle === "monthly" ? "Monthly" : "Annual (Save 20%+)"}
+                {cycle === "monthly" ? "Monthly" : (<><span className="sm:hidden">Annual (-20%+)</span><span className="hidden sm:inline">Annual (Save 20%+)</span></>)}
               </button>
             );
           })}

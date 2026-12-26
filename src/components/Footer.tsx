@@ -16,7 +16,7 @@ export function Footer() {
         backgroundColor: "var(--bg-alt)",
       }}
     >
-      <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-[1200px] px-4 pb-24 pt-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="grid grid-cols-4 gap-8 md:grid-cols-8 lg:grid-cols-12">
           <div className="col-span-4 space-y-4 md:col-span-8 lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5">

@@ -49,18 +49,18 @@ export function Navbar() {
           boxShadow: scrolled ? "var(--elev-1)" : "none",
         }}
       >
-        <div className="mx-auto flex h-18 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 sm:h-[72px] sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="flex items-center gap-2.5 transition-opacity duration-150 hover:opacity-80"
+            className="flex shrink-0 items-center gap-2 transition-opacity duration-150 hover:opacity-80 sm:gap-2.5"
           >
             <span
-              className="flex h-9 w-9 items-center justify-center rounded-[10px]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] sm:h-9 sm:w-9 sm:rounded-[10px]"
               style={{ backgroundColor: "var(--brand-primary)", color: "var(--brand-on-primary)" }}
             >
-              <BrandMark className="h-5 w-5" />
+              <BrandMark className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
             </span>
-            <span className="text-[16px] font-extrabold tracking-[0.12em]">
+            <span className="whitespace-nowrap text-[14px] font-extrabold tracking-[0.09em] sm:text-[16px] sm:tracking-[0.12em]">
               OPERA GYM
             </span>
           </Link>
@@ -86,19 +86,19 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             <Link
               href="/contact#book"
-              className="btn-primary group hidden min-h-[40px] px-5 py-2 text-[13px] sm:inline-flex"
+              className="btn-primary group min-h-[38px] whitespace-nowrap px-3.5 py-1.5 text-[12px] sm:min-h-[40px] sm:px-5 sm:py-2 sm:text-[13px]"
             >
               Free Trial
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight className="hidden h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:inline" />
             </Link>
 
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-150 active:scale-[0.95] lg:hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-150 active:scale-[0.95] lg:hidden"
               style={{
                 borderColor: "var(--border-medium)",
                 color: "var(--text-primary)",
@@ -115,11 +115,11 @@ export function Navbar() {
         <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
           <div className="backdrop-fade-in fixed inset-0 bg-black/50" onClick={() => setMobileOpen(false)} />
           <div
-            className="modal-panel-in fixed inset-y-0 right-0 flex w-full max-w-xs flex-col rounded-l-[24px] p-6"
+            className="modal-panel-in fixed inset-y-0 right-0 flex w-[86vw] max-w-xs flex-col rounded-l-[24px] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
             style={{ backgroundColor: "var(--surface)", boxShadow: "var(--elev-3)" }}
           >
             <div className="flex items-center justify-between border-b pb-4" style={{ borderColor: "var(--border-subtle)" }}>
-              <span className="flex items-center gap-2 font-extrabold tracking-[0.12em]">
+              <span className="flex items-center gap-2 text-[14px] font-extrabold tracking-[0.1em]">
                 <span
                   className="flex h-7 w-7 items-center justify-center rounded-[8px]"
                   style={{ backgroundColor: "var(--brand-primary)", color: "var(--brand-on-primary)" }}
@@ -131,7 +131,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-full border"
+                className="flex h-10 w-10 items-center justify-center rounded-full border active:scale-[0.95]"
                 style={{ borderColor: "var(--border-medium)" }}
                 aria-label="Close menu"
               >
@@ -139,7 +139,7 @@ export function Navbar() {
               </button>
             </div>
 
-            <nav className="mt-6 flex flex-col gap-1">
+            <nav className="mt-4 flex flex-col gap-1 overflow-y-auto">
               {NAV_LINKS.map((link) => {
                 const active =
                   link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
@@ -148,7 +148,7 @@ export function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between rounded-[12px] px-4 py-3 text-[15px] transition-colors"
+                    className="flex min-h-[48px] items-center justify-between rounded-[12px] px-4 py-3 text-[15px] transition-colors active:scale-[0.98]"
                     style={{
                       backgroundColor: active ? "var(--brand-primary-lightest)" : "transparent",
                       color: active ? "var(--text-primary)" : "var(--text-secondary)",

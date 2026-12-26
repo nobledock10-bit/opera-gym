@@ -42,7 +42,7 @@ export function ScheduleBoard() {
       <div className="grid grid-cols-4 gap-6 md:grid-cols-8 lg:grid-cols-12">
         <div className="col-span-4 md:col-span-8 lg:col-span-6">
           <div className="mb-2.5 text-[13px] font-semibold">Filter by day</div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {(["All", ...DAYS_OF_WEEK] as const).map((day) => {
               const active = selectedDay === day;
               return (
@@ -50,7 +50,7 @@ export function ScheduleBoard() {
                   key={day}
                   type="button"
                   onClick={() => setSelectedDay(day)}
-                  className="min-h-[40px] rounded-full border px-4 py-1.5 text-[13px] font-semibold transition-all duration-150 active:scale-[0.97]"
+                  className="min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-[13px] font-semibold transition-all duration-150 active:scale-[0.97]"
                   style={{
                     borderColor: active ? "var(--brand-primary)" : "var(--border-medium)",
                     backgroundColor: active ? "var(--brand-primary)" : "var(--surface)",
@@ -66,7 +66,7 @@ export function ScheduleBoard() {
 
         <div className="col-span-4 md:col-span-8 lg:col-span-6">
           <div className="mb-2.5 text-[13px] font-semibold">Filter by class type</div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {(["All", ...CLASS_TYPES] as const).map((type) => {
               const active = selectedType === type;
               return (
@@ -74,7 +74,7 @@ export function ScheduleBoard() {
                   key={type}
                   type="button"
                   onClick={() => setSelectedType(type)}
-                  className="min-h-[40px] rounded-full border px-4 py-1.5 text-[13px] font-semibold transition-all duration-150 active:scale-[0.97]"
+                  className="min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-[13px] font-semibold transition-all duration-150 active:scale-[0.97]"
                   style={{
                     borderColor: active ? "var(--brand-primary)" : "var(--border-medium)",
                     backgroundColor: active ? "var(--brand-primary-lightest)" : "var(--surface)",
@@ -149,7 +149,7 @@ export function ScheduleBoard() {
                 </div>
 
                 <div className="col-span-4 flex md:col-span-2 lg:col-span-3 lg:justify-end">
-                  <a href={bookUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary group min-h-[40px] px-5 py-2 text-[13px]">
+                  <a href={bookUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary group min-h-[44px] w-full px-5 py-2 text-[13px] md:min-h-[40px] md:w-auto">
                     Reserve Spot
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>

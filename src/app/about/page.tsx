@@ -36,7 +36,7 @@ export default function AboutPage() {
 
   return (
     <div>
-      <section className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <section className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
         <div className="max-w-3xl">
           <span className="hero-enter st-badge">About Opera Gym · Malad East</span>
           <h1 className="hero-enter-delay-1 st-h1 mt-4">

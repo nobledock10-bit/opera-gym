@@ -156,7 +156,7 @@ export function CalorieCalculator() {
                       key={g.id}
                       type="button"
                       onClick={() => setGoal(g.id)}
-                      className="min-h-[44px] rounded-full border px-3 py-2 text-[13px] font-semibold transition-all duration-150 active:scale-[0.97] sm:text-[14px]"
+                      className="min-h-[46px] rounded-full border px-2 py-2 text-[12px] font-semibold whitespace-nowrap transition-all duration-150 active:scale-[0.97] sm:px-3 sm:text-[14px]"
                       style={{
                         borderColor: selected ? "var(--brand-primary)" : "var(--border-medium)",
                         backgroundColor: selected ? "var(--brand-primary)" : "var(--surface)",
@@ -181,7 +181,7 @@ export function CalorieCalculator() {
               Daily Target · {results.goalLabel}
             </div>
             <div className="mt-2 flex items-baseline gap-2">
-              <span className="tabular text-[52px] font-extrabold leading-none tracking-[-0.03em]" style={{ color: "var(--brand-primary)" }}>
+              <span className="tabular text-[42px] font-extrabold leading-none tracking-[-0.03em] sm:text-[52px]" style={{ color: "var(--brand-primary)" }}>
                 {results.targetCalories.toLocaleString("en-IN")}
               </span>
               <span className="text-[15px] font-medium" style={{ color: "var(--text-secondary)" }}>
@@ -209,9 +209,9 @@ export function CalorieCalculator() {
                   { label: "Carbs", value: `${results.carbsGrams}g` },
                   { label: "Fats", value: `${results.fatGrams}g` },
                 ].map((m) => (
-                  <div key={m.label} className="rounded-[12px] p-3.5" style={{ backgroundColor: "var(--surface)", boxShadow: "var(--elev-1)" }}>
+                  <div key={m.label} className="rounded-[12px] p-2.5 sm:p-3.5" style={{ backgroundColor: "var(--surface)", boxShadow: "var(--elev-1)" }}>
                     <div className="text-[12px]" style={{ color: "var(--text-secondary)" }}>{m.label}</div>
-                    <div className="tabular mt-1 text-[20px] font-bold">{m.value}</div>
+                    <div className="tabular mt-1 text-[17px] font-bold sm:text-[20px]">{m.value}</div>
                   </div>
                 ))}
               </div>

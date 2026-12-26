@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function FacilitiesPage() {
   return (
-    <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
       <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
         <div className="max-w-2xl">
           <span className="hero-enter st-badge">Facilities & Equipment</span>

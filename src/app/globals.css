@@ -46,6 +46,7 @@
 
 html {
   color-scheme: light;
+  overflow-x: hidden;
   scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--text-primary);
@@ -144,8 +145,8 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 12px 28px;
+  min-height: 46px;
+  padding: 12px 24px;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.2;
@@ -171,8 +172,8 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 12px 24px;
+  min-height: 46px;
+  padding: 12px 20px;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.2;
@@ -198,8 +199,8 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 10px 22px;
+  min-height: 46px;
+  padding: 10px 20px;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.2;
@@ -228,7 +229,7 @@ body {
   background-color: var(--surface);
   color: var(--text-primary);
   padding: 10px 14px;
-  font-size: 15px;
+  font-size: 16px;
   transition: border-color 180ms var(--ease-smooth);
 }
 
@@ -331,6 +332,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
   color-scheme: light;
+  overflow-x: hidden;
     scroll-behavior: auto;
   }
 

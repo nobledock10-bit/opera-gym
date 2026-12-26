@@ -51,29 +51,31 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero with auto-playing video & Stone green pill CTA */}
-      <section className="relative h-[80vh] min-h-[560px] max-h-[820px] w-full overflow-hidden">
+      <section className="relative h-[82svh] min-h-[500px] max-h-[820px] w-full overflow-hidden sm:h-[80vh] sm:min-h-[560px]">
         <HeroVideo />
 
         <div className="absolute inset-0 flex flex-col justify-end">
-          <div className="mx-auto w-full max-w-[1200px] px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+          <div className="mx-auto w-full max-w-[1200px] px-4 pb-8 sm:px-6 sm:pb-16 lg:px-8">
             <div className="max-w-3xl text-white">
-              <div className="hero-enter mb-5 inline-flex flex-wrap items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-[13px] font-medium text-white backdrop-blur-none border border-white/25">
-                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: "#33bf87" }} />
-                <span>Malad East, near Oberoi Mall · Mon–Sat · 10:00 AM – 10:00 PM</span>
+              {/* Fixed live indicator pill: shrink-0 dot stays strictly inline with text on all phones */}
+              <div className="hero-enter mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-black/40 px-3.5 py-1.5 text-[12px] font-medium leading-none text-white sm:mb-5 sm:bg-white/15 sm:px-4 sm:text-[13px]">
+                <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: "#33bf87" }} aria-hidden="true" />
+                <span className="truncate sm:hidden">Malad East · 10 AM – 10 PM (Mon–Sat)</span>
+                <span className="hidden sm:inline">Malad East, near Oberoi Mall · Mon–Sat · 10:00 AM – 10:00 PM</span>
               </div>
 
-              <h1 className="hero-enter-delay-1 st-display">
+              <h1 className="hero-enter-delay-1 text-[2.2rem] font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-[clamp(2.75rem,5.2vw,4.5rem)] sm:leading-[1.1]">
                 Stronger every day.
                 <br />
                 No distractions.
               </h1>
 
-              <p className="hero-enter-delay-1 mt-5 max-w-xl text-[16px] leading-relaxed text-white/85 sm:text-[18px]">
+              <p className="hero-enter-delay-1 mt-3.5 max-w-xl text-[15px] leading-relaxed text-white/85 sm:mt-5 sm:text-[18px]">
                 {GYM_INFO.description}
               </p>
 
-              <div className="hero-enter-delay-2 mt-8 flex flex-wrap items-center gap-3">
-                <Link href="/contact#book" className="btn-primary group px-7 py-3.5 text-[15px]">
+              <div className="hero-enter-delay-2 mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                <Link href="/contact#book" className="btn-primary group min-h-[48px] w-full px-6 py-3 text-[15px] sm:w-auto sm:px-7 sm:py-3.5">
                   Book Free Trial
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
@@ -82,15 +84,15 @@ export default function HomePage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full border-[1.5px] border-white/70 bg-black/35 px-6 py-3 text-[15px] font-semibold text-white transition-all duration-150 hover:bg-white hover:text-[#1a1a1a] active:scale-[0.97]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-white/70 bg-black/40 px-6 py-3 text-[15px] font-semibold text-white transition-all duration-150 hover:bg-white hover:text-[#1a1a1a] active:scale-[0.97] sm:w-auto"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-4 w-4 shrink-0" />
                   WhatsApp Us
                 </a>
 
                 <Link
                   href="/pricing"
-                  className="group inline-flex items-center gap-1.5 px-3 py-2 text-[14px] font-semibold text-white underline-offset-4 hover:underline"
+                  className="group inline-flex min-h-[40px] items-center justify-center gap-1.5 px-3 py-2 text-[14px] font-semibold text-white underline-offset-4 hover:underline sm:justify-start"
                 >
                   INR Plans
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -111,11 +113,11 @@ export default function HomePage() {
               { label: "Open days", value: "Mon – Sat" },
               { label: "Sunday", value: "Holiday" },
             ].map((stat) => (
-              <div key={stat.label} className="st-card col-span-2 p-5 md:col-span-2 lg:col-span-3">
+              <div key={stat.label} className="st-card col-span-2 p-4 sm:p-5 md:col-span-2 lg:col-span-3">
                 <div className="text-[13px] font-medium" style={{ color: "var(--text-secondary)" }}>
                   {stat.label}
                 </div>
-                <div className="tabular mt-1 text-[22px] font-extrabold tracking-tight">
+                <div className="tabular mt-1 whitespace-nowrap text-[17px] font-extrabold tracking-tight sm:text-[22px]">
                   {stat.value}
                 </div>
               </div>
@@ -125,7 +127,7 @@ export default function HomePage() {
       </section>
 
       {/* Multi-page Directory Grid (White) */}
-      <section className="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -179,7 +181,7 @@ export default function HomePage() {
       </section>
 
       {/* Calorie Calculator (Gray50 alternating band) */}
-      <section id="calories" className="py-20 lg:py-24" style={{ backgroundColor: "var(--bg-alt)" }}>
+      <section id="calories" className="py-14 sm:py-20 lg:py-24" style={{ backgroundColor: "var(--bg-alt)" }}>
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 max-w-2xl">
@@ -197,7 +199,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ (White) */}
-      <section id="faq" className="mx-auto max-w-[1200px] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <section id="faq" className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="grid grid-cols-4 gap-10 md:grid-cols-8 lg:grid-cols-12">
           <div className="col-span-4 md:col-span-8 lg:col-span-4">
             <Reveal>
@@ -221,7 +223,7 @@ export default function HomePage() {
       </section>
 
       {/* Hours, Contact & Live Map (Gray50) */}
-      <section className="py-20 lg:py-24" style={{ backgroundColor: "var(--bg-alt)" }}>
+      <section className="py-14 sm:py-20 lg:py-24" style={{ backgroundColor: "var(--bg-alt)" }}>
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="grid grid-cols-4 gap-8 md:grid-cols-8 lg:grid-cols-12">
@@ -266,7 +268,7 @@ export default function HomePage() {
               </div>
 
               <div className="col-span-4 md:col-span-8 lg:col-span-7">
-                <OberoiMallMap heightClass="min-h-[380px]" />
+                <OberoiMallMap heightClass="min-h-[300px] sm:min-h-[380px]" />
               </div>
             </div>
           </Reveal>
