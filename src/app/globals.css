@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+:root {
+  /* Stone Brand Green (primaryMain #00A868) */
+  --brand-primary: #00a868;
+  --brand-primary-dark: #008c56;
+  --brand-primary-darkest: #006b42;
+  --brand-primary-light: #33bf87;
+  --brand-primary-lightest: #e6f7f0;
+  --brand-on-primary: #ffffff;
+
+  /* Neutrals (Light mode) */
+  --bg: #ffffff;
+  --bg-alt: #f5f5f7;
+  --surface: #ffffff;
+  --surface-muted: #f5f5f7;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b6b6b;
+  --text-muted: #9e9e9e;
+  --border-subtle: #ebebeb;
+  --border-medium: #d4d4d4;
+  --border-strong: #00a868;
+
+  /* Elevations */
+  --elev-1: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --elev-2: 0 4px 12px rgba(0, 0, 0, 0.10);
+  --elev-3: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* Shapes (minimum 8px on interactive elements) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-pill: 999px;
+
+  /* Motion tokens from apple_style_minimalist_animations_guide.md */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stone typographic scale */
+.st-display {
+  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.st-h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.st-h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.st-h3 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.st-body {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.st-body-sm {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.st-caption {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* Focus rings (Stone 2px green) */
+:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 2px;
+}
+
+/* Stone cards (12-16px rounded, subtle flat elevation) */
+.st-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--elev-1);
+  transition: transform 300ms var(--ease-smooth), box-shadow 300ms var(--ease-smooth), border-color 300ms var(--ease-smooth);
+}
+
+.st-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--elev-2);
+  border-color: var(--border-medium);
+}
+
+.st-card-hover:active {
+  transform: scale(0.99);
+}
+
+/* Stone Pill Buttons (999px) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-primary);
+  color: var(--brand-on-primary);
+  border: 1.5px solid var(--brand-primary);
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-smooth), border-color 200ms var(--ease-smooth), transform 150ms var(--ease-smooth);
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-primary-dark);
+  border-color: var(--brand-primary-dark);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--brand-primary);
+  border: 1.5px solid var(--brand-primary);
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-smooth), color 200ms var(--ease-smooth), transform 150ms var(--ease-smooth);
+}
+
+.btn-secondary:hover {
+  background-color: var(--brand-primary);
+  color: var(--brand-on-primary);
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.btn-neutral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-smooth), border-color 200ms var(--ease-smooth), transform 150ms var(--ease-smooth);
+}
+
+.btn-neutral:hover {
+  background-color: var(--surface-muted);
+}
+
+.btn-neutral:active {
+  transform: scale(0.97);
+}
+
+/* Form controls (8px minimum radius, green focus border) */
+.st-input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-medium);
+  background-color: var(--surface);
+  color: var(--text-primary);
+  padding: 10px 14px;
+  font-size: 15px;
+  transition: border-color 180ms var(--ease-smooth);
+}
+
+.st-input:focus {
+  border-color: var(--brand-primary);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--brand-primary);
+}
+
+/* Stone subtle badge (high contrast dark text on lightest tint — never green on light green!) */
+.st-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--brand-primary-lightest);
+  color: var(--text-primary);
+}
+
+.st-badge-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--brand-primary);
+  color: var(--brand-on-primary);
+}
+
+/* Hero entrance animation (loads immediately) */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroEnter 750ms var(--ease-smooth) both;
+}
+
+.hero-enter-delay-1 {
+  animation: heroEnter 750ms var(--ease-smooth) 90ms both;
+}
+
+.hero-enter-delay-2 {
+  animation: heroEnter 750ms var(--ease-smooth) 180ms both;
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-panel-in {
+  animation: modalPanelIn 280ms var(--ease-smooth) both;
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.backdrop-fade-in {
+  animation: backdropFadeIn 200ms var(--ease-smooth) both;
+}
+
+/* Scroll reveals */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 600ms var(--ease-smooth), transform 600ms var(--ease-smooth);
+}
+
+/* Accessibility: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+  color-scheme: light;
+    scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2,
+  .modal-panel-in {
+    animation: backdropFadeIn 150ms ease both;
+    transform: none !important;
+  }
+
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-visible {
+    transition: opacity 150ms ease;
+    transform: none;
+  }
+
+  .st-card,
+  .st-card-hover:hover,
+  .st-card-hover:active,
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-neutral:active,
+  .motion-img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
